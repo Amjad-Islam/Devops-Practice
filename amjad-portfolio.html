@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amjad Islam — DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0A0F1E;
+    --navy2:   #111827;
+    --slate:   #1A2540;
+    --panel:   #141C2E;
+    --cyan:    #00D4FF;
+    --cyan2:   #00AACC;
+    --mint:    #00FFB3;
+    --white:   #F0F4FF;
+    --steel:   #8899BB;
+    --dim:     #4A5A72;
+    --border:  rgba(0,212,255,0.12);
+    --glow:    0 0 30px rgba(0,212,255,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 2.5rem 1.8rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 2px; }
+
+  .brand { display: flex; flex-direction: column; gap: 0.3rem; }
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .brand-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .avatar-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--cyan);
+    box-shadow: var(--glow);
+    display: grid; place-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--cyan);
+    background: var(--slate);
+    flex-shrink: 0;
+  }
+
+  nav { display: flex; flex-direction: column; gap: 0.2rem; }
+  .nav-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--steel);
+    font-size: 0.88rem;
+    font-weight: 400;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  nav a:hover, nav a.active {
+    color: var(--cyan);
+    border-left-color: var(--cyan);
+    background: rgba(0,212,255,0.06);
+  }
+  nav a .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .contact-block { display: flex; flex-direction: column; gap: 0.6rem; margin-top: auto; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; color: var(--steel);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--cyan); }
+  .contact-item svg { flex-shrink: 0; }
+
+  .cert-badges { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cert-badge {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: rgba(0,212,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    font-family: 'Space Mono', monospace;
+  }
+  .cert-badge span { color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.7rem; }
+
+  /* ── MAIN ── */
+  main { padding: 0; overflow: hidden; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--cyan);
+  }
+
+  .terminal-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--steel);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .terminal-line .prompt { color: var(--mint); }
+  .terminal-line .cmd { color: var(--cyan); }
+
+  #typed-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 1rem;
+    min-height: 1.1em;
+  }
+
+  #typed-name .cursor {
+    display: inline-block;
+    width: 4px;
+    background: var(--cyan);
+    animation: blink 1s step-end infinite;
+    margin-left: 3px;
+    vertical-align: baseline;
+    height: 0.85em;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--steel);
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-subtitle em { color: var(--white); font-style: normal; font-weight: 500; }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--cyan);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: #33DDFF; box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--cyan);
+    border: 1px solid var(--cyan);
+  }
+  .btn-ghost:hover { background: rgba(0,212,255,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--steel);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .about-text { font-size: 0.95rem; color: var(--steel); line-height: 1.8; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-text strong { color: var(--white); }
+
+  .lang-block { display: flex; flex-direction: column; gap: 1rem; }
+  .lang-item {}
+  .lang-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.85rem; }
+  .lang-name { color: var(--white); font-weight: 500; }
+  .lang-level { color: var(--steel); font-size: 0.78rem; }
+  .lang-bar {
+    height: 3px;
+    background: var(--slate);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--mint));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .exp-card:hover { border-color: rgba(0,212,255,0.35); box-shadow: var(--glow); }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--cyan), var(--mint));
+  }
+  .exp-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-role { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--white); }
+  .exp-company { color: var(--cyan); font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .exp-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--steel);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+  }
+  .exp-desc { font-size: 0.88rem; color: var(--steel); line-height: 1.7; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .proj-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    display: flex; flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .proj-card:hover {
+    border-color: rgba(0,212,255,0.4);
+    transform: translateY(-3px);
+    box-shadow: var(--glow);
+  }
+  .proj-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .proj-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(0,212,255,0.1);
+    display: grid; place-items: center;
+    font-size: 1.2rem;
+  }
+  .proj-name { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+  .proj-desc { font-size: 0.83rem; color: var(--steel); line-height: 1.65; }
+
+  .proj-metrics { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .metric {
+    display: flex; flex-direction: column;
+    background: rgba(0,212,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 0.75rem;
+  }
+  .metric-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--cyan);
+  }
+  .metric-key { font-size: 0.65rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SKILLS ── */
+  .skills-cluster { display: flex; flex-direction: column; gap: 2rem; }
+  .skill-group {}
+  .skill-group-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    margin-bottom: 0.8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 1px solid;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+
+  .tag-cloud  { border-color: rgba(0,212,255,0.4); color: var(--cyan);   background: rgba(0,212,255,0.06); }
+  .tag-sec    { border-color: rgba(0,255,179,0.4); color: var(--mint);   background: rgba(0,255,179,0.06); }
+  .tag-code   { border-color: rgba(180,150,255,0.4); color: #C4AAFF; background: rgba(180,150,255,0.06); }
+  .tag-db     { border-color: rgba(255,180,100,0.4); color: #FFBA64; background: rgba(255,180,100,0.06); }
+  .tag-dev    { border-color: rgba(255,100,150,0.4); color: #FF7DA0; background: rgba(255,100,150,0.06); }
+
+  /* ── EDUCATION ── */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    transition: border-color 0.25s;
+  }
+  .edu-card:hover { border-color: rgba(0,212,255,0.35); }
+  .edu-degree { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+  .edu-school { color: var(--cyan); font-size: 0.88rem; margin-bottom: 0.5rem; }
+  .edu-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--steel); }
+  .edu-grade { color: var(--mint); font-family: 'Space Mono', monospace; font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: var(--dim); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: var(--steel); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; padding: 1.5rem; gap: 1rem; }
+    .hero, section { padding: 2.5rem 1.5rem; }
+    .about-grid, .projects-grid, .edu-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem 1.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    nav { flex-direction: row; flex-wrap: wrap; }
+    .contact-block { flex-direction: row; flex-wrap: wrap; margin-top: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div class="avatar-ring">AI</div>
+      <div class="brand">
+        <div class="brand-name">Amjad Islam</div>
+        <div class="brand-title">$ DevOps Engineer</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-label">Navigate</div>
+      <a href="#about" class="active"><span class="dot"></span> About</a>
+      <a href="#experience"><span class="dot"></span> Experience</a>
+      <a href="#projects"><span class="dot"></span> Projects</a>
+      <a href="#skills"><span class="dot"></span> Skills</a>
+      <a href="#education"><span class="dot"></span> Education</a>
+    </nav>
+
+    <div>
+      <div class="nav-label" style="margin-top:0;">Certifications</div>
+      <div class="cert-badges">
+        <div class="cert-badge">
+          ☁️ <span>AWS Cloud Practitioner CLF-C01</span>
+        </div>
+        <div class="cert-badge">
+          🔷 <span>Azure Fundamentals AZ-900</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <a href="mailto:amjadislamtevta@gmail.com" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        amjadislamtevta@gmail.com
+      </a>
+      <a href="tel:+923074164839" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +92 307 416 4839
+      </a>
+      <a href="https://linkedin.com/in/amjad-islam-0514163aa" target="_blank" class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <div class="contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lahore, Punjab, PK
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="hero-eyebrow">Portfolio 2025</div>
+      <div class="terminal-line">
+        <span class="prompt">~/amjad</span>
+        <span style="color:var(--dim)">$</span>
+        <span class="cmd">whoami</span>
+      </div>
+      <h1 id="typed-name"><span class="cursor"></span></h1>
+      <p class="hero-subtitle">
+        <em>Aspiring DevOps Engineer</em> with a strong CS foundation.
+        AWS & Azure certified, passionate about cloud infrastructure,
+        automation, and secure system design.
+      </p>
+      <div class="hero-cta">
+        <a href="mailto:amjadislamtevta@gmail.com" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+          Get in Touch
+        </a>
+        <a href="#projects" class="btn btn-ghost">View Projects</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num" data-target="99.99">0</div>
+          <div class="stat-label">% Uptime Achieved</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="2">0</div>
+          <div class="stat-label">Cloud Certifications</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="3.61">0</div>
+          <div class="stat-label">CGPA</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="50">0</div>
+          <div class="stat-label">VMs Deployed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header reveal">
+        <span class="section-tag">Experience</span>
+        <h2 class="section-title">Work History</h2>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div>
+            <div class="exp-role">Software Sales Intern</div>
+            <div class="exp-company">Fairchance for CRM</div>
+          </div>
+          <div class="exp-period">April 2026 — Present</div>
+        </div>
+        <p class="exp-desc">
+          Hands-on experience in the complete SaaS sales cycle for Zoho's business application suite —
+          identifying customer needs, delivering compelling product demonstrations, and supporting deal closures.
+          Gaining deep exposure to CRM ecosystems and cloud software positioning in a fast-moving sales environment.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header reveal">
+        <span class="section-tag">Projects</span>
+        <h2 class="section-title">Cloud Work</h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="proj-card reveal">
+          <div class="proj-header">
+            <div class="proj-icon">🏗️</div>
+          </div>
+          <div>
+            <div class="proj-name">Secure Multi-Tier Azure Infrastructure</div>
+            <p class="proj-desc">
+              Designed a highly available Azure network with public/private subnet isolation,
+              reducing web-to-database communication by 75% and achieving zero security breaches
+              via strict NSG rules. Built for 5,000 concurrent users.
+            </p>
+          </div>
+          <div class="proj-metrics">
+            <div class="metric">
+              <span class="metric-val">99.99%</span>
+              <span class="metric-key">Uptime</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">−30%</span>
+              <span class="metric-key">Latency</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">+25%</span>
+              <span class="metric-key">Query Perf.</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">50 VMs</span>
+              <span class="metric-key">Deployed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="proj-card reveal">
+          <div class="proj-header">
+            <div class="proj-icon">🔐</div>
+          </div>
+          <div>
+            <div class="proj-name">Secure Remote Access VPN Solution</div>
+            <p class="proj-desc">
+              Configured a Point-to-Site VPN Gateway in Azure to establish encrypted remote
+              connectivity, enabling secure access to virtual network resources from on-premises clients.
+              Simulates a hardened secure remote-work environment with enterprise-grade access controls.
+            </p>
+          </div>
+          <div class="proj-metrics">
+            <div class="metric">
+              <span class="metric-val">P2S</span>
+              <span class="metric-key">VPN Type</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">E2E</span>
+              <span class="metric-key">Encryption</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">IAM</span>
+              <span class="metric-key">Access Ctrl</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header reveal">
+        <span class="section-tag">Skills</span>
+        <h2 class="section-title">Technical Stack</h2>
+      </div>
+      <div class="skills-cluster">
+
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Cloud & Infrastructure</div>
+          <div class="skill-tags">
+            <span class="skill-tag tag-cloud">Microsoft Azure</span>
+            <span class="skill-tag tag-cloud">AWS</span>
+            <span class="skill-tag tag-cloud">Cloud Networking</span>
+            <span class="skill-tag tag-cloud">NSG / VPC</span>
+            <span class="skill-tag tag-cloud">VPN Gateway</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Security & Identity</div>
+          <div class="skill-tags">
+            <span class="skill-tag tag-sec">Cloud Security Principles</span>
+            <span class="skill-tag tag-sec">IAM</span>
+            <span class="skill-tag tag-sec">Subnet Isolation</span>
+            <span class="skill-tag tag-sec">Zero-Trust Networking</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Dev & Automation</div>
+          <div class="skill-tags">
+            <span class="skill-tag tag-dev">Linux Fundamentals</span>
+            <span class="skill-tag tag-dev">Docker (Containers)</span>
+            <span class="skill-tag tag-dev">Bash Scripting</span>
+            <span class="skill-tag tag-dev">Git / Version Control</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Programming Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag tag-code">Python</span>
+            <span class="skill-tag tag-code">C++</span>
+            <span class="skill-tag tag-code">JavaScript</span>
+            <span class="skill-tag tag-code">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-group-label">Databases</div>
+          <div class="skill-tags">
+            <span class="skill-tag tag-db">MySQL</span>
+            <span class="skill-tag tag-db">Azure SQL</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header reveal">
+        <span class="section-tag">Education</span>
+        <h2 class="section-title">Academic Background</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-degree">B.Sc. Computer Science</div>
+          <div class="edu-school">University of Sargodha</div>
+          <div class="edu-meta">
+            <span>2022 – 2025</span>
+            <span class="edu-grade">GPA 3.61</span>
+          </div>
+        </div>
+        <div class="edu-card reveal">
+          <div class="edu-degree">Intermediate — Computer Science</div>
+          <div class="edu-school">Superior College Quaidabad</div>
+          <div class="edu-meta">
+            <span>2019 – 2021</span>
+            <span class="edu-grade">76%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div style="margin-top:2.5rem;" class="reveal">
+        <div class="nav-label" style="margin-bottom:1rem;">Languages</div>
+        <div style="max-width:400px;display:flex;flex-direction:column;gap:1.2rem;">
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">Urdu</span>
+              <span class="lang-level">Advanced / Native</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" data-width="95%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-header">
+              <span class="lang-name">English</span>
+              <span class="lang-level">Intermediate</span>
+            </div>
+            <div class="lang-bar"><div class="lang-fill" data-width="60%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2025 Amjad Islam — Built with intention.</p>
+      <div class="footer-links">
+        <a href="mailto:amjadislamtevta@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/amjad-islam-0514163aa" target="_blank">LinkedIn</a>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  /* ── TYPEWRITER ── */
+  (function () {
+    const el = document.getElementById('typed-name');
+    const text = 'Amjad Islam';
+    const cursor = el.querySelector('.cursor');
+    let i = 0;
+    function type() {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i);
+        el.appendChild(cursor);
+        i++;
+        setTimeout(type, i === 1 ? 500 : 90 + Math.random() * 60);
+      }
+    }
+    setTimeout(type, 600);
+  })();
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounter(el, target, decimals) {
+    const duration = 1800;
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = (target * ease).toFixed(decimals);
+      el.textContent = val;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── INTERSECTION OBSERVER ── */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ── STATS ── */
+  const statObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = parseFloat(e.target.dataset.target);
+        const dec = target % 1 !== 0 ? (String(target).split('.')[1]?.length || 0) : 0;
+        animateCounter(e.target, target, dec);
+        statObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => statObs.observe(el));
+
+  /* ── LANG BARS ── */
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.lang-fill').forEach(fill => {
+          fill.style.width = fill.dataset.width;
+        });
+        barObs.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const langSection = document.querySelector('.lang-fill');
+  if (langSection) barObs.observe(langSection.closest('section') || document.body);
+
+  /* ── ACTIVE NAV ── */
+  const sections = document.querySelectorAll('section[id], footer');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('section[id]').forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
